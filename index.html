@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DompetKu</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <span class="logo"><i class="fa-solid fa-wallet"></i></span>
+          <div class="logo-text">
+            <span class="logo-name"><h1>DompetKu</h1></span>
+            <span class="description">Personal Finance</span>
+          </div>
+        </div>
+        
+        <ul>
+          <li>
+            <a href="#">About</i></a>
+          </li>
+          <li><button id="reset-button"><i class="fa-solid fa-rotate-left"></i>Reset</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="ringkasan">
+        <div class="card" id="saldo-card">
+          <div class="card-info">
+            <span class="card-title">
+              SALDO TOTAL
+            </span>
+            <span class="saldo" id="saldo-total">
+              Rp 0
+            </span>
+            <p class="description">
+              0 Transaksi tercatat
+            </p>
+          </div>
+          
+          <div class="card-logo">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+        </div>
+
+        <div class="card" id="income-card">
+          <div class="card-info">
+            <span class="card-title">
+              TOTAL PEMASUKAN
+            </span>
+            <span class="saldo" id="saldo-pemasukan">
+              Rp 0
+            </span>
+            <p class="description">
+              • Arus kas masuk
+            </p>
+          </div>
+          
+          <div class="card-logo">
+            <i class="fa-solid fa-left-long"></i>
+          </div>
+        </div>
+
+        <div class="card" id="expenses-card">
+          <div class="card-info">
+            <span class="card-title">
+              TOTAL PENGELUARAN
+            </span>
+            <span class="saldo" id="saldo-pengeluaran">
+              Rp 0
+            </span>
+            <p class="description">
+              • Arus kas keluar
+            </p>
+          </div>
+          
+          <div class="card-logo">
+            <i class="fa-solid fa-right-long"></i>
+          </div>
+        </div>
+      </section>
+
+      <section id="catat-transaksi">
+        <div class="card">
+          <form name="input">
+            <div class="switch-container">
+              <button id="input-pengeluaran-btn" type="button">
+                Pengeluaran
+              </button>
+              <button id="input-pemasukan-btn" type="button">
+                Pemasukan
+              </button>
+            </div>
+
+            <div class="input">
+              <label>Nominal (IDR)</label>
+              <div class="input-rupiah">
+                <span class="prefix">Rp</span>
+                <input type="text" inputmode="numeric" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="0" id="nominal-input">
+              </div>
+            </div>
+            <div class="input">
+              <label>Keterangan</label>
+              <div class="keterangan">
+                 <input type="text" id="keterangan-input" placeholder="Contoh: Kopi, Gaji Bulanan...">
+              </div>
+            </div>
+
+            <div class="flex-container">
+              <div>
+                <label">Kategori</label>
+                <select name="kategori" id="kategori-input">
+                  <option value="" disabled selected>-- Pilih salah satu --</option>
+                  <option value="makanan & minuman">Makanan & Minuman</option>
+                  <option value="belanja">Belanja</option>
+                  <option value="transportasi">Transportasi</option>
+                  <option value="hiburan">Hiburan</option>
+                </select>
+              </div>
+              
+              <div>
+                <label>Tanggal</label>
+                <input type="date" class="costum-date" id="date-input">
+              </div>
+              
+            </div>
+
+            <button type="button" id="save"><i class="fa-solid fa-plus"></i>Simpan Transaksi</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="riwayat">
+        <div class="card">
+          <div>
+              <div class="card-info">
+              <span class="card-title">
+                Riwayat Transaksi
+              </span>
+              <p class="description">
+                Daftar aktivitas keuangan Anda
+              </p>
+            </div>
+
+            <div class="switch-container">
+              <button id="riwayat-semua-btn">Semua</button>
+              <button id="riwayat-pemasukan-btn">Pemasukan</button>
+              <button id="riwayat-pengeluaran-btn">Pengeluaran</button>
+            </div>
+          </div>
+          
+
+          <div class="riwayat-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Cari keterangan atau kategori transaksi...">
+          </div>
+
+          <div class="riwayat-list-container">
+            <ul id="riwayat-list">
+              <li>
+                <div class="riwayat-card">
+                  <div class="card-info">
+                    <span class="card-title">
+                      cek
+                    </span>
+                    <div>
+                      <span class="description">
+                        vsewrgrae
+                      </span>
+                      <span class="description">
+                        |
+                      </span>
+                      <span class="description">
+                        ALFhosnv
+                      </span>
+                    </div>
+                    
+                  </div>
+
+                  <div class="nominal-container">
+                    <span class="saldo">
+                      Rp 8.000.000
+                    </span>
+                    <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://kit.fontawesome.com/6d15a35d61.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
