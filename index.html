@@ -10,7 +10,7 @@
     <header>
       <nav>
         <div class="logo-container">
-          <span class="logo"><i class="fa-solid fa-wallet"></i></span>
+          <a class="logo"><i class="fa-solid fa-wallet"></i></a>
           <div class="logo-text">
             <span class="logo-name"><h1>DompetKu</h1></span>
             <span class="description">Personal Finance</span>
@@ -19,7 +19,7 @@
         
         <ul>
           <li>
-            <a href="#">About</i></a>
+            <a href="about.html">About</a>
           </li>
           <li><button id="reset-button"><i class="fa-solid fa-rotate-left"></i>Reset</button></li>
         </ul>
@@ -36,7 +36,7 @@
             <span class="saldo" id="saldo-total">
               Rp 0
             </span>
-            <p class="description">
+            <p id="transaction-count" class="description">
               0 Transaksi tercatat
             </p>
           </div>
@@ -111,14 +111,39 @@
 
             <div class="flex-container">
               <div>
-                <label">Kategori</label>
+                <label>Kategori</label>
                 <select name="kategori" id="kategori-input">
                   <option value="" disabled selected>-- Pilih salah satu --</option>
-                  <option value="makanan & minuman">Makanan & Minuman</option>
-                  <option value="belanja">Belanja</option>
-                  <option value="transportasi">Transportasi</option>
-                  <option value="hiburan">Hiburan</option>
+
+                  <optgroup label="Pemasukan">
+                    <option value="Gaji / Upah">Gaji / Upah</option>
+                    <option value="Hasil Usaha / Penjualan">Hasil Usaha / Penjualan</option>
+                    <option value="Investasi & Bunga">Investasi & Bunga</option>
+                    <option value="Pemberian / Hadiah">Pemberian / Hadiah</option>
+                    <option value="Pemasukan Lainnya">Pemasukan Lainnya</option>
+                  </optgroup>
+
+                  <optgroup label="Pengeluaran">
+                    <option value="Belanja">Belanja</option>
+                    <option value="Cicilan & Utang">Cicilan & Utang</option>
+                    <option value="Hiburan">Hiburan</option>
+                    <option value="Kesehatan & Kebersihan">Kesehatan & Kebersihan</option>
+                    <option value="Makanan & Minuman">Makanan & Minuman</option>
+                    <option value="Pendidikan & Buku">Pendidikan & Buku</option>
+                    <option value="Sosial & Hadiah">Sosial & Hadiah</option>
+                    <option value="Tabungan & Investasi">Tabungan & Investasi</option>
+                    <option value="Tagihan & Utilitas">Tagihan & Utilitas</option>
+                    <option value="Tempat Tinggal">Tempat Tinggal</option>
+                    <option value="Transportasi">Transportasi</option>
+                    <option value="Pengeluaran Lainnya">Pengeluaran Lainnya</option>
+                  </optgroup>
+
+                  <optgroup label="Lainnya">
+                    <option value="Mutasi / Transfer">Mutasi / Transfer</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </optgroup>
                 </select>
+
               </div>
               
               <div>
@@ -135,15 +160,15 @@
 
       <section id="riwayat">
         <div class="card">
-          <div>
+          <div class="riwayat-header">
               <div class="card-info">
-              <span class="card-title">
-                Riwayat Transaksi
-              </span>
-              <p class="description">
-                Daftar aktivitas keuangan Anda
-              </p>
-            </div>
+                <span class="card-title">
+                  Riwayat Transaksi
+                </span>
+                <p class="description">
+                  Daftar aktivitas keuangan Anda
+                </p>
+              </div>
 
             <div class="switch-container">
               <button id="riwayat-semua-btn">Semua</button>
@@ -155,45 +180,27 @@
 
           <div class="riwayat-search">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Cari keterangan atau kategori transaksi...">
+            <input id="search-input" type="text" placeholder="Cari keterangan atau kategori transaksi...">
           </div>
 
           <div class="riwayat-list-container">
             <ul id="riwayat-list">
-              <li>
-                <div class="riwayat-card">
-                  <div class="card-info">
-                    <span class="card-title">
-                      cek
-                    </span>
-                    <div>
-                      <span class="description">
-                        vsewrgrae
-                      </span>
-                      <span class="description">
-                        |
-                      </span>
-                      <span class="description">
-                        ALFhosnv
-                      </span>
-                    </div>
-                    
-                  </div>
-
-                  <div class="nominal-container">
-                    <span class="saldo">
-                      Rp 8.000.000
-                    </span>
-                    <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
-                  </div>
-                </div>
-
-              </li>
+              
             </ul>
           </div>
         </div>
       </section>
     </main>
+
+    <footer>
+      <p>&copy; 2026 Expense Tracker. All rights reserved.</p>
+    </footer>
+
+    <div id="popup" class="popup-overlay">
+      <div class="popup-box" id="popup-box">
+        
+      </div>
+    </div>
 
     <script
       src="https://kit.fontawesome.com/6d15a35d61.js"
