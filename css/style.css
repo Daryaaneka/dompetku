@@ -1,81 +1,89 @@
+/* =========================================================
+   DompetKu - Stylesheet utama
+   Urutan: font → design tokens → tema gelap → reset →
+   form → layout → komponen → section → popup → responsif
+   ========================================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
+/* ===== Design tokens ===== */
 :root {
-  /* Warna dasar */
-  --color-bg: #f6f7fb;
-  --color-bg-inverse: #0f1117;
-  --color-surface: #ffffff;
-  --color-surface-transparent: rgba(255, 255, 255, 0.72);
-  --color-surface-inverse: #222633;
-  --color-surface-alt: #eef0f6;
-  --color-border: #dcdfe8;
+    /* Warna dasar */
+    --color-bg: #f6f7fb;
+    --color-bg-inverse: #0f1117;
+    --color-surface: #ffffff;
+    --color-surface-transparent: rgba(255, 255, 255, 0.72);
+    --color-surface-inverse: #222633;
+    --color-surface-alt: #eef0f6;
+    --color-border: #dcdfe8;
 
-  /* Teks */
-  --color-text: #1f2430;
-  --color-text-muted: #6b7280;
-  --color-text-inverse: #ffffff;
+    /* Teks */
+    --color-text: #1f2430;
+    --color-text-muted: #6b7280;
+    --color-text-inverse: #ffffff;
 
-  /* Warna utama */
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-primary-soft: #e0e7ff;
+    /* Warna utama */
+    --color-primary: #4f46e5;
+    --color-primary-hover: #4338ca;
+    --color-primary-soft: #e0e7ff;
 
-  /* Warna semantik keuangan */
-  --color-income: #16a34a;
-  --color-income-soft: #dcfce7;
-  --color-expense: #dc2626;
-  --color-expense-soft: #fee2e2;
-  --color-warning: #f59e0b;
+    /* Warna semantik keuangan */
+    --color-income: #16a34a;
+    --color-income-soft: #dcfce7;
+    --color-expense: #dc2626;
+    --color-expense-soft: #fee2e2;
+    --color-warning: #f59e0b;
 
-  /* Warna kategori (untuk badge/chart) */
-  --cat-food: #f97316;
-  --cat-transport: #0ea5e9;
-  --cat-bills: #8b5cf6;
-  --cat-shopping: #ec4899;
-  --cat-health: #14b8a6;
-  --cat-other: #64748b;
+    /* Warna kategori (untuk badge/chart) */
+    --cat-food: #f97316;
+    --cat-transport: #0ea5e9;
+    --cat-bills: #8b5cf6;
+    --cat-shopping: #ec4899;
+    --cat-health: #14b8a6;
+    --cat-other: #64748b;
 
-  /* Tipografi */
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --text-2xs: 0.50rem;
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.25rem;
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-bold: 700;
-  --line-height: 1.5;
+    /* Tipografi */
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --text-2xs: 0.5rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+    --text-2xl: 2.25rem;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-bold: 700;
+    --line-height: 1.5;
 
-  /* Spasi */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 5rem;
+    /* Spasi */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 5rem;
 
-  /* Bentuk */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-full: 999px;
+    /* Bentuk */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 999px;
 
-  /* Bayangan */
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.07);
-  --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.18);
+    /* Bayangan */
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.07);
+    --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.18);
 
-  /* Layout & transisi */
-  --container-width: 720px;
-  --transition: 150ms ease;
+    /* Layout & transisi */
+    --container-width: 720px;
+    --transition: 150ms ease;
 }
 
+/* ===== Body ===== */
 body {
     display: flex;
     flex-direction: column;
@@ -89,10 +97,12 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Konten utama mengisi ruang kosong agar footer selalu di bawah */
 main {
     flex: 1;
 }
 
+/* ===== Tema gelap (aktif lewat class "dark" pada body) ===== */
 body.dark {
     --color-bg: #0f1117;
     --color-bg-inverse: #f6f7fb;
@@ -141,7 +151,10 @@ ul {
     gap: var(--space-3);
 }
 
-button, a, .card-logo {
+/* Tombol, link, dan logo kartu berbagi tampilan dasar yang sama */
+button,
+a,
+.card-logo {
     display: flex;
     align-items: center;
     gap: var(--space-2);
@@ -160,16 +173,22 @@ button {
     color: inherit;
 }
 
-button:hover, a:hover {
+button:hover,
+a:hover {
     transform: scale(1.03);
     box-shadow: var(--shadow-sm);
 }
 
-button:active, a:active {
+button:active,
+a:active {
     transform: scale(1);
 }
 
-button:hover, a:hover, button:active, a:active, button.active {
+button:hover,
+a:hover,
+button:active,
+a:active,
+button.active {
     background-color: var(--color-surface);
 }
 
@@ -179,6 +198,7 @@ button:hover, a:hover, button:active, a:active, button.active {
     outline-offset: 2px;
 }
 
+/* ===== Form: input, label, select, tanggal ===== */
 input {
     padding: var(--space-3) 0;
     font-family: inherit;
@@ -204,7 +224,9 @@ label {
     color: var(--color-text-muted);
 }
 
-select, .costum-date {
+/* Select dan input tanggal memakai gaya yang sama */
+select,
+.custom-date {
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -222,6 +244,7 @@ select, .costum-date {
     cursor: pointer;
 }
 
+/* Panah dropdown kustom */
 select {
     padding-right: 40px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%239aa1b2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -234,22 +257,30 @@ option {
     background-color: var(--color-surface);
 }
 
-select:focus-visible, .costum-date:focus-visible {
+/* Opsi nonaktif (placeholder & kategori yang tidak sesuai tipe transaksi) */
+option:disabled,
+optgroup:disabled,
+optgroup:disabled option {
+    color: var(--color-text-muted);
+}
+
+select:focus-visible,
+.custom-date:focus-visible {
     outline: none;
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 
-.costum-date::-webkit-calendar-picker-indicator {
+.custom-date::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: 0.6;
 }
 
-body.dark .costum-date::-webkit-calendar-picker-indicator {
+body.dark .custom-date::-webkit-calendar-picker-indicator {
     filter: invert(1);
 }
 
-/* ===== Layout ===== */
+/* ===== Layout: header, navbar, section ===== */
 header {
     position: sticky;
     top: 0;
@@ -268,7 +299,7 @@ nav {
     -webkit-backdrop-filter: blur(12px) saturate(1.4);
 }
 
-#reset-button:hover {
+#reset-btn:hover {
     background-color: var(--color-expense);
     border-color: var(--color-expense);
     color: var(--color-text-inverse);
@@ -284,19 +315,21 @@ section {
     padding-inline: var(--space-6);
 }
 
-.flex-container, .logo-container {
+/* Baris sejajar: logo di navbar dan baris kategori + tanggal di form */
+.form-row,
+.logo-container {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: var(--space-2);
 }
 
-.flex-container {
+.form-row {
     width: 100%;
     gap: var(--space-4);
 }
 
-.flex-container div {
+.form-row div {
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -305,6 +338,7 @@ section {
     text-align: start;
 }
 
+/* ===== Logo & teks pendukung ===== */
 .logo {
     font-size: var(--text-xl);
     color: var(--color-primary);
@@ -334,18 +368,19 @@ section {
     letter-spacing: -0.02em;
 }
 
-.logo-text .description {
+.logo-text .subtitle {
     margin-top: 0;
     font-size: var(--text-xs);
 }
 
-.description {
+/* Teks pendukung berwarna redup (subjudul, deskripsi singkat) */
+.subtitle {
     margin-top: var(--space-2);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
 }
 
-/* ===== Card ===== */
+/* ===== Komponen: kartu ===== */
 .card {
     display: flex;
     justify-content: space-between;
@@ -386,7 +421,8 @@ section {
     background-color: var(--color-surface-alt);
 }
 
-.saldo {
+/* Teks nominal uang (saldo, total, dan nominal di riwayat) */
+.amount {
     display: block;
     width: 100%;
     margin-top: var(--space-4);
@@ -400,8 +436,8 @@ section {
     scrollbar-width: none;
 }
 
-/* ===== Ringkasan ===== */
-#ringkasan {
+/* ===== Section: ringkasan ===== */
+#summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-5);
@@ -419,7 +455,7 @@ section {
 }
 
 /* Kartu saldo: satu-satunya elemen yang tampil kontras */
-#saldo-card {
+#balance-card {
     grid-column: 1 / -1;
     color: var(--color-text-inverse);
     background-color: var(--color-bg-inverse);
@@ -430,7 +466,7 @@ section {
         opacity: 0.7;
     }
 
-    .description {
+    .subtitle {
         color: inherit;
         opacity: 0.7;
     }
@@ -441,18 +477,18 @@ section {
     }
 }
 
-/* Income & expense: beda warna saja, strukturnya sama */
+/* Kartu pemasukan & pengeluaran: strukturnya sama, hanya beda warna */
 #income-card {
     --tone: var(--color-income);
     --tone-soft: var(--color-income-soft);
 }
 
-#expenses-card {
+#expense-card {
     --tone: var(--color-expense);
     --tone-soft: var(--color-expense-soft);
 }
 
-:is(#income-card, #expenses-card) {
+:is(#income-card, #expense-card) {
     padding: var(--space-5);
 
     .card-logo {
@@ -460,16 +496,16 @@ section {
         color: var(--tone);
     }
 
-    .description {
+    .subtitle {
         color: var(--tone);
     }
 
-    .saldo {
+    .amount {
         font-size: var(--text-xl);
     }
 }
 
-/* ===== Segmented switch ===== */
+/* ===== Komponen: segmented switch (toggle beberapa pilihan) ===== */
 .switch-container {
     display: flex;
     justify-content: center;
@@ -505,8 +541,8 @@ section {
     }
 }
 
-/* ===== Catat transaksi ===== */
-#catat-transaksi {
+/* ===== Section: catat transaksi ===== */
+#add-transaction {
     .card {
         justify-content: center;
         align-items: center;
@@ -521,17 +557,18 @@ section {
         row-gap: var(--space-4);
     }
 
-    #input-pengeluaran-btn.active {
+    /* Warna tombol tipe transaksi saat aktif */
+    #expense-type-btn.active {
         color: var(--color-expense);
         background-color: var(--color-expense-soft);
     }
 
-    #input-pemasukan-btn.active {
+    #income-type-btn.active {
         color: var(--color-income);
         background-color: var(--color-income-soft);
     }
 
-    #save {
+    #save-btn {
         justify-content: center;
         align-items: center;
         width: 100%;
@@ -547,14 +584,16 @@ section {
         }
     }
 
-    .input {
+    /* Grup label + kolom input */
+    .form-group {
         display: flex;
         flex-direction: column;
         row-gap: var(--space-1);
         width: 100%;
         margin-top: var(--space-2);
 
-        .input-rupiah, .keterangan {
+        .amount-field,
+        .note-field {
             display: flex;
             align-items: center;
             gap: var(--space-3);
@@ -577,14 +616,14 @@ section {
     }
 }
 
-/* Fokus pada kolom input */
-:is(.input-rupiah, .keterangan, .riwayat-search):focus-within {
+/* Highlight kolom input saat difokuskan */
+:is(.amount-field, .note-field, .history-search):focus-within {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 
-/* ===== Riwayat ===== */
-#riwayat {
+/* ===== Section: riwayat transaksi ===== */
+#history {
     div {
         display: flex;
         justify-content: space-between;
@@ -597,7 +636,7 @@ section {
         height: 500px;
     }
 
-    .riwayat-header {
+    .history-header {
         align-items: center;
         gap: var(--space-4);
     }
@@ -606,7 +645,7 @@ section {
         width: 60%;
     }
 
-    .riwayat-search {
+    .history-search {
         align-items: center;
         gap: var(--space-2);
         width: 100%;
@@ -623,6 +662,7 @@ section {
     }
 }
 
+/* Warna teks berdasarkan tipe transaksi */
 .income {
     color: var(--color-income);
 }
@@ -631,13 +671,13 @@ section {
     color: var(--color-expense);
 }
 
-.riwayat-list-container {
+.history-list-container {
     display: flex;
     width: 100%;
     height: 100%;
 }
 
-#riwayat-list {
+#history-list {
     display: flex;
     flex-direction: column;
     justify-content: start;
@@ -653,13 +693,14 @@ section {
         width: 100%;
     }
 
-    .riwayat-card .card-info div {
+    .history-item .card-info div {
         justify-content: start;
         gap: var(--space-1);
     }
 }
 
-.riwayat-card {
+/* Satu baris transaksi di daftar riwayat */
+.history-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -682,13 +723,14 @@ section {
     }
 }
 
-.nominal-container {
+/* Nominal + tombol hapus di sisi kanan baris riwayat */
+.amount-container {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: var(--space-3);
 
-    .saldo {
+    .amount {
         margin: 0;
         font-size: var(--text-lg);
     }
@@ -710,23 +752,24 @@ section {
     color: var(--color-text-inverse);
 }
 
-/* Teks nominal panjang bergerak bolak-balik */
-.saldo > .teks-gerak {
-  display: inline-block;
-  width: max-content;
+/* ===== Animasi: teks nominal panjang bergerak bolak-balik ===== */
+.amount > .marquee-text {
+    display: inline-block;
+    width: max-content;
 }
 
-.saldo > .teks-gerak.marquee-text-bounce {
-  animation: bolak-balik 6s ease-in-out infinite alternate;
+.amount > .marquee-text.marquee-bounce {
+    animation: bounce-scroll 6s ease-in-out infinite alternate;
 }
 
-@keyframes bolak-balik {
-  0%, 15% {
-    transform: translateX(0);
-  }
-  85%, 100% {
-    transform: translateX(var(--jarak-geser));
-  }
+/* --scroll-distance diatur lewat JavaScript sesuai panjang teks */
+@keyframes bounce-scroll {
+    0%, 15% {
+        transform: translateX(0);
+    }
+    85%, 100% {
+        transform: translateX(var(--scroll-distance));
+    }
 }
 
 /* ===== Popup ===== */
@@ -805,34 +848,34 @@ footer {
         padding-inline: var(--space-4);
     }
 
-    .nominal-container {
+    .amount-container {
         justify-content: space-between;
         width: 100%;
     }
 
-    .riwayat-card {
+    .history-item {
         flex-direction: column;
     }
 
-    #riwayat {
+    #history {
         .switch-container {
             width: 100%;
         }
 
-        .card .riwayat-header {
+        .card .history-header {
             flex-direction: column;
             align-items: stretch;
             row-gap: var(--space-4);
         }
     }
 
-    #riwayat-list {
+    #history-list {
         height: 235px;
     }
 }
 
 @media (max-width: 560px) {
-    #ringkasan {
+    #summary {
         grid-template-columns: 1fr;
     }
 
@@ -842,15 +885,15 @@ footer {
 }
 
 @media (max-width: 425px) {
-    .flex-container {
+    .form-row {
         flex-direction: column;
     }
 
-    #riwayat .switch-container {
+    #history .switch-container {
         flex-direction: column;
     }
 
-    #riwayat-list {
+    #history-list {
         height: 160px;
     }
 }
@@ -862,7 +905,7 @@ footer {
         animation: none !important;
     }
 
-    .saldo {
+    .amount {
         overflow-x: auto;
     }
 }

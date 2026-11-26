@@ -1,101 +1,111 @@
+/* =========================================================
+   DompetKu - Stylesheet halaman About
+   Dipakai bersama css/style.css (variabel & komponen dasar)
+   ========================================================= */
+
+/* ===== Container & judul ===== */
+.about-container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+.about-container .card {
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.about-container .card-info {
+    white-space: normal;
+}
+
+.about-title {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+}
+
+.about-text {
+    line-height: var(--line-height);
+    color: var(--color-text-muted);
+}
+
+/* ===== Grid fitur ("Apa yang bisa kamu lakukan") ===== */
 .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: var(--space-5);
-        }
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-5);
+}
 
-        .about-grid .card {
-            flex-direction: column;
-            justify-content: flex-start;
-            gap: var(--space-4);
-        }
+.about-grid .card {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-4);
+}
 
-        .about-grid .card-info {
-            white-space: normal;
-            gap: var(--space-2);
-        }
+.about-grid .card-info {
+    white-space: normal;
+    gap: var(--space-2);
+}
 
-        .about-grid .card-logo {
-            font-size: var(--text-lg);
-            background-color: var(--color-primary-soft);
-        }
+.about-grid .card-logo {
+    font-size: var(--text-lg);
+    background-color: var(--color-primary-soft);
+}
 
-        .about-container {
-            width: 100%;
-            max-width: var(--container-width);
-            margin-inline: auto;
-        }
+/* ===== Daftar langkah ("Cara pakai") ===== */
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-left: var(--space-5);
+    line-height: var(--line-height);
+}
 
-        .about-container .card {
-            flex-direction: column;
-            gap: var(--space-4);
-        }
+.steps li::marker {
+    font-weight: var(--weight-bold);
+    color: var(--color-primary);
+}
 
-        .about-container .card-info {
-            white-space: normal;
-        }
+/* ===== Badge ===== */
+.badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
 
-        .about-title {
-            font-size: var(--text-xl);
-            font-weight: var(--weight-bold);
-        }
+.badge {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    border-radius: var(--radius-full);
+}
 
-        .about-text {
-            line-height: var(--line-height);
-            color: var(--color-text-muted);
-        }
+.badge.income {
+    background-color: var(--color-income-soft);
+}
 
-        .steps {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-4);
-            padding-left: var(--space-5);
-            line-height: var(--line-height);
-        }
+.badge.expense {
+    background-color: var(--color-expense-soft);
+}
 
-        .steps li::marker {
-            font-weight: var(--weight-bold);
-            color: var(--color-primary);
-        }
+.badge.primary {
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+}
 
-        .badge-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-2);
-        }
+/* ===== Tombol ajakan (call to action) ===== */
+.cta-row {
+    display: flex;
+    justify-content: center;
+}
 
-        .badge {
-            padding: var(--space-1) var(--space-3);
-            font-size: var(--text-xs);
-            border-radius: var(--radius-full);
-        }
+.cta-row a {
+    justify-content: center;
+    padding: var(--space-3) var(--space-5);
+    color: var(--color-text-inverse);
+    background-color: var(--color-bg-inverse);
+}
 
-        .badge.income {
-            background-color: var(--color-income-soft);
-        }
-
-        .badge.expense {
-            background-color: var(--color-expense-soft);
-        }
-
-        .badge.primary {
-            color: var(--color-primary);
-            background-color: var(--color-primary-soft);
-        }
-
-        .cta-row {
-            display: flex;
-            justify-content: center;
-        }
-
-        .cta-row a {
-            justify-content: center;
-            padding: var(--space-3) var(--space-5);
-            color: var(--color-text-inverse);
-            background-color: var(--color-bg-inverse);
-        }
-
-        .cta-row a:hover {
-            color: var(--color-text);
-            background-color: var(--color-surface);
-        }
+.cta-row a:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
