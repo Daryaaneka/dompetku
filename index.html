@@ -1,205 +1,284 @@
 <!doctype html>
 <html lang="id">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DompetKu</title>
     <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
+    <script src="js/theme.js"></script>
+  </head>
+  <body>
     <!-- ===== Header & navigasi ===== -->
     <header>
-        <nav aria-label="Navigasi utama">
-            <div class="logo-container">
-                <a class="logo"><i class="fa-solid fa-wallet"></i></a>
-                <div class="logo-text">
-                    <div class="logo-name"><h1>DompetKu</h1></div>
-                    <p class="subtitle">Personal Finance</p>
-                </div>
-            </div>
+      <nav aria-label="Navigasi utama">
+        <div class="logo-container">
+          <a class="logo"><i class="fa-solid fa-wallet"></i></a>
+          <div class="logo-text">
+            <div class="logo-name"><h1>DompetKu</h1></div>
+            <p class="subtitle">Personal Finance</p>
+          </div>
+        </div>
 
-            <ul>
-                <li>
-                    <a href="about.html">About</a>
-                </li>
-                <li>
-                    <button type="button" id="reset-btn"><i class="fa-solid fa-rotate-left"></i>Reset</button>
-                </li>
-            </ul>
-        </nav>
+        <ul>
+          <li>
+            <a href="about.html">About</a>
+          </li>
+          <li>
+            <button type="button" id="reset-btn">
+              <i class="fa-solid fa-rotate-left"></i>Reset
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="theme-toggle"
+              aria-label="Mode gelap"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-moon theme-icon-moon"></i>
+              <i class="fa-solid fa-sun theme-icon-sun"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </header>
 
     <main>
-        <!-- ===== Ringkasan: saldo, pemasukan, pengeluaran ===== -->
-        <section id="summary">
-            <div class="card" id="balance-card">
-                <div class="card-info">
-                    <span class="card-title">SALDO TOTAL</span>
-                    <p class="amount"><span class="marquee-text" id="balance-total">Rp 0</span></p>
-                    <p class="subtitle" id="transaction-count">0 Transaksi tercatat</p>
-                </div>
+      <!-- ===== Ringkasan: saldo, pemasukan, pengeluaran ===== -->
+      <section id="summary">
+        <div class="card" id="balance-card">
+          <div class="card-info">
+            <span class="card-title">SALDO TOTAL</span>
+            <p class="amount">
+              <span class="marquee-text" id="balance-total">Rp 0</span>
+            </p>
+            <p class="subtitle" id="transaction-count">0 Transaksi tercatat</p>
+          </div>
 
-                <div class="card-logo">
-                    <i class="fa-solid fa-building-columns"></i>
-                </div>
+          <div class="card-logo">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+        </div>
+
+        <div class="card" id="income-card">
+          <div class="card-info">
+            <span class="card-title">TOTAL PEMASUKAN</span>
+            <p class="amount">
+              <span class="marquee-text" id="income-total">Rp 0</span>
+            </p>
+            <p class="subtitle">• Arus kas masuk</p>
+          </div>
+
+          <div class="card-logo">
+            <i class="fa-solid fa-left-long"></i>
+          </div>
+        </div>
+
+        <div class="card" id="expense-card">
+          <div class="card-info">
+            <span class="card-title">TOTAL PENGELUARAN</span>
+            <p class="amount">
+              <span class="marquee-text" id="expense-total">Rp 0</span>
+            </p>
+            <p class="subtitle">• Arus kas keluar</p>
+          </div>
+
+          <div class="card-logo">
+            <i class="fa-solid fa-right-long"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Form catat transaksi ===== -->
+      <section id="add-transaction">
+        <div class="card">
+          <form name="transaction-form">
+            <!-- Pilih tipe transaksi -->
+            <div class="switch-container">
+              <button
+                type="button"
+                id="expense-type-btn"
+                data-transaction-type="expense"
+              >
+                Pengeluaran
+              </button>
+              <button
+                type="button"
+                id="income-type-btn"
+                data-transaction-type="income"
+              >
+                Pemasukan
+              </button>
             </div>
 
-            <div class="card" id="income-card">
-                <div class="card-info">
-                    <span class="card-title">TOTAL PEMASUKAN</span>
-                    <p class="amount"><span class="marquee-text" id="income-total">Rp 0</span></p>
-                    <p class="subtitle">• Arus kas masuk</p>
-                </div>
-
-                <div class="card-logo">
-                    <i class="fa-solid fa-left-long"></i>
-                </div>
+            <!-- Nominal -->
+            <div class="form-group">
+              <label for="amount-input">Nominal (IDR)</label>
+              <div class="amount-field">
+                <span class="prefix">Rp</span>
+                <input
+                  type="text"
+                  id="amount-input"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  placeholder="0"
+                  maxlength="12"
+                />
+              </div>
             </div>
 
-            <div class="card" id="expense-card">
-                <div class="card-info">
-                    <span class="card-title">TOTAL PENGELUARAN</span>
-                    <p class="amount"><span class="marquee-text" id="expense-total">Rp 0</span></p>
-                    <p class="subtitle">• Arus kas keluar</p>
-                </div>
-
-                <div class="card-logo">
-                    <i class="fa-solid fa-right-long"></i>
-                </div>
+            <!-- Keterangan -->
+            <div class="form-group">
+              <label for="note-input">Keterangan</label>
+              <div class="note-field">
+                <input
+                  type="text"
+                  id="note-input"
+                  maxlength="100"
+                  placeholder="Contoh: Kopi, Gaji Bulanan..."
+                />
+              </div>
             </div>
-        </section>
 
-        <!-- ===== Form catat transaksi ===== -->
-        <section id="add-transaction">
-            <div class="card">
-                <form name="transaction-form">
-                    <!-- Pilih tipe transaksi -->
-                    <div class="switch-container">
-                        <button type="button" id="expense-type-btn" data-transaction-type="expense">Pengeluaran</button>
-                        <button type="button" id="income-type-btn" data-transaction-type="income">Pemasukan</button>
-                    </div>
+            <!-- Kategori & tanggal -->
+            <div class="form-row">
+              <div>
+                <label for="category-input">Kategori</label>
+                <select name="category" id="category-input">
+                  <option value="" disabled selected>
+                    -- Pilih salah satu --
+                  </option>
 
-                    <!-- Nominal -->
-                    <div class="form-group">
-                        <label for="amount-input">Nominal (IDR)</label>
-                        <div class="amount-field">
-                            <span class="prefix">Rp</span>
-                            <input
-                                type="text"
-                                id="amount-input"
-                                inputmode="numeric"
-                                pattern="[0-9]*"
-                                placeholder="0"
-                                maxlength="12"
-                            >
-                        </div>
-                    </div>
+                  <optgroup label="Pemasukan" data-group="income">
+                    <option value="Gaji / Upah">Gaji / Upah</option>
+                    <option value="Hasil Usaha / Penjualan">
+                      Hasil Usaha / Penjualan
+                    </option>
+                    <option value="Investasi & Bunga">
+                      Investasi &amp; Bunga
+                    </option>
+                    <option value="Pemberian / Hadiah">
+                      Pemberian / Hadiah
+                    </option>
+                    <option value="Pemasukan Lainnya">Pemasukan Lainnya</option>
+                  </optgroup>
 
-                    <!-- Keterangan -->
-                    <div class="form-group">
-                        <label for="note-input">Keterangan</label>
-                        <div class="note-field">
-                            <input type="text" id="note-input" maxlength="100" placeholder="Contoh: Kopi, Gaji Bulanan...">
-                        </div>
-                    </div>
+                  <optgroup label="Pengeluaran" data-group="expense">
+                    <option value="Belanja">Belanja</option>
+                    <option value="Cicilan & Utang">Cicilan &amp; Utang</option>
+                    <option value="Hiburan">Hiburan</option>
+                    <option value="Kesehatan & Kebersihan">
+                      Kesehatan &amp; Kebersihan
+                    </option>
+                    <option value="Makanan & Minuman">
+                      Makanan &amp; Minuman
+                    </option>
+                    <option value="Pendidikan & Buku">
+                      Pendidikan &amp; Buku
+                    </option>
+                    <option value="Sosial & Hadiah">Sosial &amp; Hadiah</option>
+                    <option value="Tabungan & Investasi">
+                      Tabungan &amp; Investasi
+                    </option>
+                    <option value="Tagihan & Utilitas">
+                      Tagihan &amp; Utilitas
+                    </option>
+                    <option value="Tempat Tinggal">Tempat Tinggal</option>
+                    <option value="Transportasi">Transportasi</option>
+                    <option value="Pengeluaran Lainnya">
+                      Pengeluaran Lainnya
+                    </option>
+                  </optgroup>
 
-                    <!-- Kategori & tanggal -->
-                    <div class="form-row">
-                        <div>
-                            <label for="category-input">Kategori</label>
-                            <select name="category" id="category-input">
-                                <option value="" disabled selected>-- Pilih salah satu --</option>
+                  <optgroup label="Lainnya">
+                    <option value="Mutasi / Transfer">Mutasi / Transfer</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </optgroup>
+                </select>
+              </div>
 
-                                <optgroup label="Pemasukan" data-group="income">
-                                    <option value="Gaji / Upah">Gaji / Upah</option>
-                                    <option value="Hasil Usaha / Penjualan">Hasil Usaha / Penjualan</option>
-                                    <option value="Investasi & Bunga">Investasi &amp; Bunga</option>
-                                    <option value="Pemberian / Hadiah">Pemberian / Hadiah</option>
-                                    <option value="Pemasukan Lainnya">Pemasukan Lainnya</option>
-                                </optgroup>
-
-                                <optgroup label="Pengeluaran" data-group="expense">
-                                    <option value="Belanja">Belanja</option>
-                                    <option value="Cicilan & Utang">Cicilan &amp; Utang</option>
-                                    <option value="Hiburan">Hiburan</option>
-                                    <option value="Kesehatan & Kebersihan">Kesehatan &amp; Kebersihan</option>
-                                    <option value="Makanan & Minuman">Makanan &amp; Minuman</option>
-                                    <option value="Pendidikan & Buku">Pendidikan &amp; Buku</option>
-                                    <option value="Sosial & Hadiah">Sosial &amp; Hadiah</option>
-                                    <option value="Tabungan & Investasi">Tabungan &amp; Investasi</option>
-                                    <option value="Tagihan & Utilitas">Tagihan &amp; Utilitas</option>
-                                    <option value="Tempat Tinggal">Tempat Tinggal</option>
-                                    <option value="Transportasi">Transportasi</option>
-                                    <option value="Pengeluaran Lainnya">Pengeluaran Lainnya</option>
-                                </optgroup>
-
-                                <optgroup label="Lainnya">
-                                    <option value="Mutasi / Transfer">Mutasi / Transfer</option>
-                                    <option value="Lainnya">Lainnya</option>
-                                </optgroup>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="date-input">Tanggal</label>
-                            <input type="date" class="custom-date" id="date-input">
-                        </div>
-                    </div>
-
-                    <button type="button" id="save-btn"><i class="fa-solid fa-plus"></i>Simpan Transaksi</button>
-                </form>
+              <div>
+                <label for="date-input">Tanggal</label>
+                <input type="date" class="custom-date" id="date-input" />
+              </div>
             </div>
-        </section>
 
-        <!-- ===== Riwayat transaksi ===== -->
-        <section id="history">
-            <div class="card">
-                <div class="history-header">
-                    <div class="card-info">
-                        <span class="card-title">Riwayat Transaksi</span>
-                        <p class="subtitle">Daftar aktivitas keuangan Anda</p>
-                    </div>
+            <button type="button" id="save-btn">
+              <i class="fa-solid fa-plus"></i>Simpan Transaksi
+            </button>
+          </form>
+        </div>
+      </section>
 
-                    <!-- Filter berdasarkan tipe -->
-                    <div class="switch-container">
-                        <button type="button" id="history-all-btn" data-filter="all">Semua</button>
-                        <button type="button" id="history-income-btn" data-filter="income">Pemasukan</button>
-                        <button type="button" id="history-expense-btn" data-filter="expense">Pengeluaran</button>
-                    </div>
-                </div>
-
-                <!-- Pencarian -->
-                <div class="history-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input
-                        type="text"
-                        id="search-input"
-                        aria-label="Cari transaksi"
-                        placeholder="Cari keterangan atau kategori transaksi..."
-                    >
-                </div>
-
-                <!-- Daftar transaksi (diisi lewat JavaScript) -->
-                <div class="history-list-container">
-                    <ul id="history-list"></ul>
-                </div>
+      <!-- ===== Riwayat transaksi ===== -->
+      <section id="history">
+        <div class="card">
+          <div class="history-header">
+            <div class="card-info">
+              <span class="card-title">Riwayat Transaksi</span>
+              <p class="subtitle">Daftar aktivitas keuangan Anda</p>
             </div>
-        </section>
+
+            <!-- Filter berdasarkan tipe -->
+            <div class="switch-container">
+              <button type="button" id="history-all-btn" data-filter="all">
+                Semua
+              </button>
+              <button
+                type="button"
+                id="history-income-btn"
+                data-filter="income"
+              >
+                Pemasukan
+              </button>
+              <button
+                type="button"
+                id="history-expense-btn"
+                data-filter="expense"
+              >
+                Pengeluaran
+              </button>
+            </div>
+          </div>
+
+          <!-- Pencarian -->
+          <div class="history-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="search-input"
+              aria-label="Cari transaksi"
+              placeholder="Cari keterangan atau kategori transaksi..."
+            />
+          </div>
+
+          <!-- Daftar transaksi (diisi lewat JavaScript) -->
+          <div class="history-list-container">
+            <ul id="history-list"></ul>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Expense Tracker. All rights reserved.</p>
+      <p>&copy; 2026 Expense Tracker. All rights reserved.</p>
     </footer>
 
     <!-- ===== Popup (isi diatur lewat JavaScript) ===== -->
     <div id="popup" class="popup-overlay">
-        <div class="popup-box" id="popup-box" role="dialog" aria-modal="true"></div>
+      <div
+        class="popup-box"
+        id="popup-box"
+        role="dialog"
+        aria-modal="true"
+      ></div>
     </div>
 
     <script
-        src="https://kit.fontawesome.com/6d15a35d61.js"
-        crossorigin="anonymous"
+      src="https://kit.fontawesome.com/6d15a35d61.js"
+      crossorigin="anonymous"
     ></script>
     <script src="js/script.js"></script>
-</body>
+  </body>
 </html>

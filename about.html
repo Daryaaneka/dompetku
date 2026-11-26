@@ -1,143 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tentang DompetKu</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/about.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/about.css" />
+    <script src="js/theme.js"></script>
+  </head>
+  <body>
     <!-- ===== Header & navigasi ===== -->
     <header>
-        <nav aria-label="Navigasi utama">
-            <div class="logo-container">
-                <a href="index.html" class="logo"><i class="fa-solid fa-wallet"></i></a>
-                <div class="logo-text">
-                    <div class="logo-name"><h1>DompetKu</h1></div>
-                    <p class="subtitle">Personal Finance</p>
-                </div>
-            </div>
+      <nav aria-label="Navigasi utama">
+        <div class="logo-container">
+          <a href="index.html" class="logo"
+            ><i class="fa-solid fa-wallet"></i
+          ></a>
+          <div class="logo-text">
+            <div class="logo-name"><h1>DompetKu</h1></div>
+            <p class="subtitle">Personal Finance</p>
+          </div>
+        </div>
 
-            <ul>
-                <li>
-                    <a href="index.html">Beranda</a>
-                </li>
-            </ul>
-        </nav>
+        <ul>
+          <li>
+            <a href="index.html">Beranda</a>
+          </li>
+          <li>
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="theme-toggle"
+              aria-label="Mode gelap"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-moon theme-icon-moon"></i>
+              <i class="fa-solid fa-sun theme-icon-sun"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </header>
 
     <main>
-        <!-- ===== Pengantar ===== -->
-        <section class="about-container">
-            <div class="card">
-                <div class="card-info">
-                    <h2 class="about-title">Tentang DompetKu</h2>
-                    <p class="about-text">
-                        DompetKu adalah pencatat keuangan sederhana untuk melihat ke mana uangmu pergi.
-                        Catat pemasukan dan pengeluaran, lalu lihat saldo dan riwayatnya dalam satu halaman.
-                        Tanpa ribet.
-                    </p>
-                </div>
-                <div class="badge-row">
-                    <span class="badge income">Pemasukan</span>
-                    <span class="badge expense">Pengeluaran</span>
-                    <span class="badge primary">Saldo</span>
-                </div>
-            </div>
-        </section>
+      <!-- ===== Pengantar ===== -->
+      <section class="about-container">
+        <div class="card">
+          <div class="card-info">
+            <h2 class="about-title">Tentang DompetKu</h2>
+            <p class="about-text">
+              DompetKu adalah pencatat keuangan sederhana untuk melihat ke mana
+              uangmu pergi. Catat pemasukan dan pengeluaran, lalu lihat saldo
+              dan riwayatnya dalam satu halaman. Tanpa ribet.
+            </p>
+          </div>
+          <div class="badge-row">
+            <span class="badge income">Pemasukan</span>
+            <span class="badge expense">Pengeluaran</span>
+            <span class="badge primary">Saldo</span>
+          </div>
+        </div>
+      </section>
 
-        <!-- ===== Fitur utama ===== -->
-        <section>
-            <div class="about-container">
-                <h2 class="about-title">Apa yang bisa kamu lakukan</h2>
+      <!-- ===== Fitur utama ===== -->
+      <section>
+        <div class="about-container">
+          <h2 class="about-title">Apa yang bisa kamu lakukan</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <div class="card-logo">
+              <i class="fa-solid fa-pen-to-square"></i>
             </div>
-            <div class="about-grid">
-                <div class="card">
-                    <div class="card-logo"><i class="fa-solid fa-pen-to-square"></i></div>
-                    <div class="card-info">
-                        <span class="card-title">CATAT TRANSAKSI</span>
-                        <p class="subtitle">Pilih pengeluaran atau pemasukan, lalu isi nominal, keterangan, kategori, dan tanggal.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-logo"><i class="fa-solid fa-building-columns"></i></div>
-                    <div class="card-info">
-                        <span class="card-title">PANTAU SALDO</span>
-                        <p class="subtitle">Saldo total, pemasukan, pengeluaran, dan jumlah transaksi terlihat di bagian atas.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-logo"><i class="fa-solid fa-magnifying-glass"></i></div>
-                    <div class="card-info">
-                        <span class="card-title">CARI RIWAYAT</span>
-                        <p class="subtitle">Saring Semua, Pemasukan, atau Pengeluaran, lalu cari lewat keterangan atau kategori.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-logo"><i class="fa-solid fa-tags"></i></div>
-                    <div class="card-info">
-                        <span class="card-title">KATEGORI</span>
-                        <p class="subtitle">Makanan &amp; Minuman, Belanja, Transportasi, Hiburan, dan lainnya.</p>
-                    </div>
-                </div>
+            <div class="card-info">
+              <span class="card-title">CATAT TRANSAKSI</span>
+              <p class="subtitle">
+                Pilih pengeluaran atau pemasukan, lalu isi nominal, keterangan,
+                kategori, dan tanggal.
+              </p>
             </div>
-        </section>
+          </div>
+          <div class="card">
+            <div class="card-logo">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div class="card-info">
+              <span class="card-title">PANTAU SALDO</span>
+              <p class="subtitle">
+                Saldo total, pemasukan, pengeluaran, dan jumlah transaksi
+                terlihat di bagian atas.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-logo">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="card-info">
+              <span class="card-title">CARI RIWAYAT</span>
+              <p class="subtitle">
+                Saring Semua, Pemasukan, atau Pengeluaran, lalu cari lewat
+                keterangan atau kategori.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-logo"><i class="fa-solid fa-tags"></i></div>
+            <div class="card-info">
+              <span class="card-title">KATEGORI</span>
+              <p class="subtitle">
+                Makanan &amp; Minuman, Belanja, Transportasi, Hiburan, dan
+                lainnya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <!-- ===== Cara pakai ===== -->
-        <section class="about-container">
-            <div class="card">
-                <h2 class="about-title">Cara pakai</h2>
-                <ol class="steps">
-                    <li>Di form <strong>Catat transaksi</strong>, pilih <strong>Pengeluaran</strong> atau <strong>Pemasukan</strong>.</li>
-                    <li>Isi nominal, keterangan, kategori, dan tanggal.</li>
-                    <li>Klik <strong>Simpan Transaksi</strong>, ringkasan saldo diperbarui otomatis.</li>
-                    <li>Lihat daftarnya di <strong>Riwayat Transaksi</strong>. Hapus yang salah lewat tombol hapus di tiap baris.</li>
-                </ol>
-            </div>
-        </section>
+      <!-- ===== Cara pakai ===== -->
+      <section class="about-container">
+        <div class="card">
+          <h2 class="about-title">Cara pakai</h2>
+          <ol class="steps">
+            <li>
+              Di form <strong>Catat transaksi</strong>, pilih
+              <strong>Pengeluaran</strong> atau <strong>Pemasukan</strong>.
+            </li>
+            <li>Isi nominal, keterangan, kategori, dan tanggal.</li>
+            <li>
+              Klik <strong>Simpan Transaksi</strong>, ringkasan saldo diperbarui
+              otomatis.
+            </li>
+            <li>
+              Lihat daftarnya di <strong>Riwayat Transaksi</strong>. Hapus yang
+              salah lewat tombol hapus di tiap baris.
+            </li>
+          </ol>
+        </div>
+      </section>
 
-        <!-- ===== Privasi data & fitur mendatang ===== -->
-        <section class="about-container">
-            <div class="card">
-                <h2 class="about-title">Data kamu tetap milikmu</h2>
-                <p class="about-text">
-                    Untuk saat ini, transaksi disimpan di perangkatmu sendiri, bukan di server. Kalau mau mulai dari nol,
-                    tombol Reset di halaman utama akan menghapus semuanya.
-                </p>
-            </div>
+      <!-- ===== Privasi data & fitur mendatang ===== -->
+      <section class="about-container">
+        <div class="card">
+          <h2 class="about-title">Data kamu tetap milikmu</h2>
+          <p class="about-text">
+            Untuk saat ini, transaksi disimpan di perangkatmu sendiri, bukan di
+            server. Kalau mau mulai dari nol, tombol Reset di halaman utama akan
+            menghapus semuanya.
+          </p>
+        </div>
 
-            <div class="card">
-                <h2 class="about-title">Segera hadir</h2>
-                <p class="about-text">
-                    DompetKu masih terus dikembangkan. Berikutnya kami ingin kamu bisa melihat
-                    pengeluaran dalam grafik per kategori, menentukan batas anggaran bulanan,
-                    dan menyaring riwayat berdasarkan tanggal. Kamu juga akan bisa menambah
-                    kategori sendiri, Menambahkan Akun, Login melalui akun Google, dan mengunduh catatanmu sebagai file CSV.
-                </p>
-                <div class="badge-row">
-                    <span class="badge primary">Grafik kategori</span>
-                    <span class="badge primary">Anggaran bulanan</span>
-                    <span class="badge primary">Filter tanggal</span>
-                    <span class="badge primary">Menambahkan Akun</span>
-                    <span class="badge primary">Ekspor CSV</span>
-                    <span class="badge primary">Login Google</span>
-                </div>
-            </div>
+        <div class="card">
+          <h2 class="about-title">Segera hadir</h2>
+          <p class="about-text">
+            DompetKu masih terus dikembangkan. Berikutnya kami ingin kamu bisa
+            melihat pengeluaran dalam grafik per kategori, menentukan batas
+            anggaran bulanan, dan menyaring riwayat berdasarkan tanggal. Kamu
+            juga akan bisa menambah kategori sendiri, Menambahkan Akun, Login
+            melalui akun Google, dan mengunduh catatanmu sebagai file CSV.
+          </p>
+          <div class="badge-row">
+            <span class="badge primary">Grafik kategori</span>
+            <span class="badge primary">Anggaran bulanan</span>
+            <span class="badge primary">Filter tanggal</span>
+            <span class="badge primary">Menambahkan Akun</span>
+            <span class="badge primary">Ekspor CSV</span>
+            <span class="badge primary">Login Google</span>
+          </div>
+        </div>
 
-            <div class="cta-row">
-                <a href="index.html">Mulai catat</a>
-            </div>
-        </section>
+        <div class="cta-row">
+          <a href="index.html">Mulai catat</a>
+        </div>
+      </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Expense Tracker. All rights reserved.</p>
+      <p>&copy; 2026 Expense Tracker. All rights reserved.</p>
     </footer>
 
     <script
-        src="https://kit.fontawesome.com/6d15a35d61.js"
-        crossorigin="anonymous"
+      src="https://kit.fontawesome.com/6d15a35d61.js"
+      crossorigin="anonymous"
     ></script>
-</body>
+  </body>
 </html>

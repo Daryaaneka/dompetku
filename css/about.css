@@ -5,107 +5,107 @@
 
 /* ===== Container & judul ===== */
 .about-container {
-    width: 100%;
-    max-width: var(--container-width);
-    margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
 }
 
 .about-container .card {
-    flex-direction: column;
-    gap: var(--space-4);
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .about-container .card-info {
-    white-space: normal;
+  white-space: normal;
 }
 
 .about-title {
-    font-size: var(--text-xl);
-    font-weight: var(--weight-bold);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
 }
 
 .about-text {
-    line-height: var(--line-height);
-    color: var(--color-text-muted);
+  line-height: var(--line-height);
+  color: var(--color-text-muted);
 }
 
 /* ===== Grid fitur ("Apa yang bisa kamu lakukan") ===== */
 .about-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
 }
 
 .about-grid .card {
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: var(--space-4);
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-4);
 }
 
 .about-grid .card-info {
-    white-space: normal;
-    gap: var(--space-2);
+  white-space: normal;
+  gap: var(--space-2);
 }
 
 .about-grid .card-logo {
-    font-size: var(--text-lg);
-    background-color: var(--color-primary-soft);
+  font-size: var(--text-lg);
+  background-color: var(--color-primary-soft);
 }
 
 /* ===== Daftar langkah ("Cara pakai") ===== */
 .steps {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    padding-left: var(--space-5);
-    line-height: var(--line-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-left: var(--space-5);
+  line-height: var(--line-height);
 }
 
 .steps li::marker {
-    font-weight: var(--weight-bold);
-    color: var(--color-primary);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
 }
 
 /* ===== Badge ===== */
 .badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .badge {
-    padding: var(--space-1) var(--space-3);
-    font-size: var(--text-xs);
-    border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-full);
 }
 
 .badge.income {
-    background-color: var(--color-income-soft);
+  background-color: var(--color-income-soft);
 }
 
 .badge.expense {
-    background-color: var(--color-expense-soft);
+  background-color: var(--color-expense-soft);
 }
 
 .badge.primary {
-    color: var(--color-primary);
-    background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
 }
 
 /* ===== Tombol ajakan (call to action) ===== */
 .cta-row {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 .cta-row a {
-    justify-content: center;
-    padding: var(--space-3) var(--space-5);
-    color: var(--color-text-inverse);
-    background-color: var(--color-bg-inverse);
+  justify-content: center;
+  padding: var(--space-3) var(--space-5);
+  color: var(--color-text-inverse);
+  background-color: var(--color-bg-inverse);
 }
 
 .cta-row a:hover {
-    color: var(--color-text);
-    background-color: var(--color-surface);
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }

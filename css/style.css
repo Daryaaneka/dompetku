@@ -102,8 +102,8 @@ main {
     flex: 1;
 }
 
-/* ===== Tema gelap (aktif lewat class "dark" pada body) ===== */
-body.dark {
+/* ===== Tema gelap (aktif lewat class "dark" pada <html>, diatur js/theme.js) ===== */
+:root.dark {
     --color-bg: #0f1117;
     --color-bg-inverse: #f6f7fb;
     --color-surface: #181b24;
@@ -276,7 +276,7 @@ select:focus-visible,
     opacity: 0.6;
 }
 
-body.dark .custom-date::-webkit-calendar-picker-indicator {
+:root.dark .custom-date::-webkit-calendar-picker-indicator {
     filter: invert(1);
 }
 
@@ -303,6 +303,19 @@ nav {
     background-color: var(--color-expense);
     border-color: var(--color-expense);
     color: var(--color-text-inverse);
+}
+
+/* Tombol ganti tema: ikon bulan di mode terang, matahari di mode gelap */
+.theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+:root.dark .theme-toggle .theme-icon-moon {
+    display: none;
+}
+
+:root.dark .theme-toggle .theme-icon-sun {
+    display: inline-block;
 }
 
 section {
