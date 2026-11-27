@@ -21,7 +21,7 @@
         try {
             localStorage.setItem(THEME_KEY, theme);
         } catch {
-            // Gagal simpan tidak apa-apa, tema tetap berlaku di halaman ini
+          
         }
     }
 
