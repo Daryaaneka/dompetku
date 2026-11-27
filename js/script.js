@@ -281,7 +281,6 @@ function openPopup(content) {
   popupBox.innerHTML = content;
   popup.classList.add("active");
 
-  // Fokus awal ke tombol aman (batal/tutup), bukan tombol yang merusak
   popupBox.querySelector(".popup-close-btn")?.focus();
 }
 
@@ -290,7 +289,6 @@ function closePopup() {
   popupBox.innerHTML = "";
   pendingDeleteId = null;
 
-  // Kembalikan fokus ke elemen yang membuka popup
   lastFocusedElement?.focus();
   lastFocusedElement = null;
 }
@@ -305,16 +303,14 @@ function getVisibleTransactions() {
         (item.description.toLowerCase().includes(searchKeyword) ||
           item.category.toLowerCase().includes(searchKeyword)),
     )
-    .reverse() // filter menghasilkan array baru, jadi aman dibalik
-    .sort((a, b) => b.date.localeCompare(a.date)); // sort stabil: tanggal sama tetap terbaru dulu
+    .reverse()
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// Satu baris riwayat dibuat lewat DOM API agar input pengguna tidak dieksekusi sebagai HTML
 function createHistoryItem(item) {
   const listItem = createEl("li", item.type);
   const row = createEl("div", "history-item");
 
-  // Sisi kiri: keterangan, kategori, tanggal
   const info = createEl("div", "card-info");
   const meta = createEl("div");
   meta.append(
@@ -324,7 +320,6 @@ function createHistoryItem(item) {
   );
   info.append(createEl("span", "card-title", item.description), meta);
 
-  // Sisi kanan: nominal + tombol hapus (id dibaca saat diklik)
   const amountBox = createEl("div", "amount-container");
   const amount = createEl("p", "amount");
   amount.append(createEl("span", "marquee-text", formatRupiah(item.amount)));
@@ -349,7 +344,6 @@ function renderSummary() {
 }
 
 function renderHistory() {
-  // Susun di fragment dulu, lalu pasang sekali agar hanya satu kali update layout
   const fragment = document.createDocumentFragment();
   getVisibleTransactions().forEach((item) =>
     fragment.append(createHistoryItem(item)),
@@ -357,7 +351,6 @@ function renderHistory() {
   historyList.replaceChildren(fragment);
 }
 
-// Satu pintu render untuk semua perubahan state
 function render() {
   renderSummary();
   renderHistory();
