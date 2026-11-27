@@ -4,6 +4,12 @@
 
 DompetKu adalah aplikasi pencatat keuangan pribadi berbasis web yang membantu pengguna mengelola pemasukan, pengeluaran, dan saldo secara sederhana. Dengan antarmuka yang minimalis, DompetKu memungkinkan pengguna mencatat transaksi, memantau kondisi keuangan, dan melihat riwayat aktivitas keuangan dalam satu tempat.
 
+## 🌐 Live Demo
+
+Coba aplikasi DompetKu secara langsung melalui link berikut:
+
+🔗 [DompetKu — Live Demo](https://daryaaneka.github.io/dompetku/)
+
 ## ✨ Fitur
 
 - **Dashboard Keuangan** — Menampilkan saldo total, total pemasukan, total pengeluaran, dan jumlah transaksi.
